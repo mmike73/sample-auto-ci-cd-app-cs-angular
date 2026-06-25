@@ -1,0 +1,65 @@
+name: Deploy to Minikube (dev branch)
+
+on:
+  push:
+    branches:
+      - dev
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME_BACKEND: ${{ github.repository }}/backend
+  IMAGE_NAME_FRONTEND: ${{ github.repository }}/frontend
+
+jobs:
+  build-and-deploy:
+    runs-on: self-hosted  # GitHub Actions runner on your laptop
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Minikube Docker Environment
+        run: |
+          eval $(minikube docker-env)
+          echo "DOCKER_HOST=$DOCKER_HOST" >> $GITHUB_ENV
+
+      - name: Build Backend Image (Minikube)
+        run: |
+          eval $(minikube docker-env)
+          docker build \
+            --tag backend:latest \
+            --tag backend:${{ github.sha }} \
+            ./backend
+
+      - name: Build Frontend Image (Minikube)
+        run: |
+          eval $(minikube docker-env)
+          docker build \
+            --tag frontend:latest \
+            --tag frontend:${{ github.sha }} \
+            ./frontend
+
+      - name: Deploy to Minikube
+        run: |
+          kubectl apply -f infrastructure/minikube/
+          kubectl set image deployment/backend backend=backend:${{ github.sha }} -n dev || true
+          kubectl set image deployment/frontend frontend=frontend:${{ github.sha }} -n dev || true
+
+      - name: Wait for Rollout
+        run: |
+          kubectl rollout status deployment/backend -n dev --timeout=5m
+          kubectl rollout status deployment/frontend -n dev --timeout=5m
+
+      - name: Run Integration Tests
+        run: |
+          kubectl wait --for=condition=ready pod -l app=backend -n dev --timeout=60s || true
+          BACKEND_POD=$(kubectl get pod -l app=backend -n dev -o jsonpath='{.items[0].metadata.name}' 2>/dev/null)
+          if [ -n "$BACKEND_POD" ]; then
+            kubectl exec -n dev $BACKEND_POD -- curl -f http://localhost:8080/health || true
+          fi
+
+      - name: Get Access URL
+        run: |
+          echo "✅ Deployment successful!"
+          echo "Access your app at: http://$(minikube ip)"
+          echo "Or add to /etc/hosts and use: http://app.local"

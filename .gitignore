@@ -1,0 +1,595 @@
+# .gitignore - Hybrid CI/CD Monorepo
+# Prevents sensitive files and build artifacts from being committed
+
+################################################################################
+# SECRETS & CREDENTIALS - NEVER COMMIT THESE!
+################################################################################
+
+# Environment files (contain credentials)
+.env
+.env.local
+.env.*.local
+.env.secrets
+*.pem
+*.key
+*.keystore
+
+# SSH Keys
+id_rsa
+id_ed25519
+id_dsa
+id_ecdsa
+*.pub
+
+# SSL/TLS Certificates & Private Keys
+*.cert
+*.crt
+*.der
+*.p7b
+*.p12
+*.pfx
+*.jks
+
+# Configuration files with secrets
+kubeconfig
+kubeconfig-*
+secrets.json
+secrets.*.json
+appsettings.secrets.json
+appsettings.local.json
+appsettings.Development.secrets.json
+
+# AWS/Azure/GCP credentials
+.aws/
+.azure/
+.gcp/
+credentials.json
+service-account-key.json
+
+# Docker registry auth
+.docker/
+~/.docker/config.json
+
+# Docker credentials
+.dockercfg
+docker-compose.override.yml
+docker-compose.override.yaml
+
+# Kubernetes secrets
+kubeconfig*
+.kube/
+k3s.yaml
+
+# GitHub Actions secrets (local test)
+.github/secrets/
+.github/.env
+
+# JetBrains IDE User Secrets
+.idea/
+.idea/sonarlint/
+.idea/shelf/
+.idea/workspace.xml
+.idea/inspectionProfiles/
+.idea/misc.xml
+.idea/modules.xml
+.idea/runConfigurations/
+.idea/.name
+.idea/codeStyles/
+
+################################################################################
+# .NET / C# - Backend Build Artifacts
+################################################################################
+
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# JetBrains Rider
+.idea/
+*.sln.iml
+riderModule.iml
+.idea/runConfigurations/
+.idea/sonarlint/
+.idea/inspectionProfiles/
+
+# Visual Studio
+.vs/
+.vscode/
+*.user
+*.userosscache
+*.sln.docstates
+*.suo
+*.sln.imex
+*.proj.VisualStudioState.xml
+.vfproj.user
+
+# Nuget
+packages/
+.nuget/
+*.nupkg
+*.snupkg
+.nuget/NuGet.Config
+.nuget/NuGet.exe
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Local History for Visual Studio
+.localhistory/
+
+# BeatPulse healthcheck temp database
+healthchecksdb
+
+# User secrets
+[Uu]ser[Ss]ecrets/
+.microsoft/usersecrets/
+
+# dotnet user-secrets tool
+.dotnet/
+.dotnet/tools/
+
+# FAKE - F# Make
+.fake/
+
+# StyleCop
+StyleCopReport.xml
+
+################################################################################
+# Node / Angular / Frontend Build Artifacts
+################################################################################
+
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Production
+dist/
+build/
+.angular/cache/
+
+# Misc
+.DS_Store
+Thumbs.db
+
+# npm
+.npm/
+*.tgz
+
+# Angular CLI
+.angular/
+
+# Environment files (Angular)
+environment.local.ts
+environment.*.local.ts
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+################################################################################
+# Docker & Container Build
+################################################################################
+
+# Docker build cache
+.docker/
+.dockerignore.bak
+
+# Docker volumes
+postgres_data/
+mysql_data/
+mongodb_data/
+
+# Docker-compose overrides with local config
+docker-compose.override.yml
+docker-compose.override.yaml
+docker-compose.local.yml
+docker-compose.local.yaml
+
+################################################################################
+# Kubernetes & K8s
+################################################################################
+
+# Kubeconfig files
+kubeconfig
+kubeconfig-*
+kubeconfig.bak
+kubeconfig.yml
+kubeconfig.yaml
+
+# Minikube
+.minikube/
+minikube.iso
+
+# Kustomize overlays with secrets
+overlays/*/secrets/
+overlays/secrets/
+
+# Helm
+helm-values.local.yaml
+values.local.yaml
+values.*.local.yaml
+
+# Kube secrets
+secrets.yaml
+secrets.yml
+*-secrets.yaml
+*-secrets.yml
+
+################################################################################
+# CI/CD & GitHub Actions
+################################################################################
+
+# GitHub Actions
+.github/workflows/secrets/
+.github/workflows/.env
+.github/workflows/.env.*
+
+# GitHub CLI
+.gist/
+
+# GitLab CI
+.gitlab-ci.local.yml
+
+# Jenkins
+.jenkins/
+Jenkinsfile.local
+
+################################################################################
+# Database & Persistence
+################################################################################
+
+# SQLite
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+
+# PostgreSQL
+postgresql_data/
+postgres_data/
+
+# MySQL
+mysql_data/
+mariadb_data/
+
+# MongoDB
+mongodb_data/
+
+# Redis
+redis_data/
+
+# Database backups
+*.sql
+*.sql.gz
+*.sql.bak
+backup/
+backups/
+
+################################################################################
+# Logs & Temporary Files
+################################################################################
+
+# Logs
+logs/
+*.log
+*.log.*
+log.txt
+error.log
+access.log
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp
+*.bak
+*.backup
+*~
+*.swp
+*.swo
+
+# OS specific
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Editor backups
+*.orig
+*.rej
+
+################################################################################
+# IDE & Editor Configuration
+################################################################################
+
+# JetBrains IDEs (Rider, IntelliJ, PyCharm, etc.)
+.idea/
+.idea_modules/
+*.iml
+*.ipr
+*.iws
+.classpath
+.project
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+*.sublime-project
+
+# VSCode User Settings (local)
+.vscode/settings.json
+.vscode/launch.json
+.vscode/extensions.json
+.vscode/tasks.json
+
+# Vim
+*.vim
+.vim/
+.netrwhist
+*~
+.*.swp
+
+# Emacs
+*~
+\#*\#
+.\#*
+
+# Sublime Text
+*.sublime-workspace
+*.sublime-project
+
+################################################################################
+# Build & Distribution
+################################################################################
+
+# Build directories
+build/
+dist/
+out/
+bin/
+obj/
+.gradle/
+target/
+*.egg-info/
+.mypy_cache/
+.pytest_cache/
+.coverage
+
+# Generated documentation
+docs/_build/
+site/
+htmlcov/
+
+################################################################################
+# Testing & Coverage
+################################################################################
+
+# Test results
+coverage/
+.coverage
+htmlcov/
+.pytest_cache/
+.nyc_output/
+coverage.json
+
+# Test reports
+*.junit.xml
+*-results.xml
+test-results.xml
+
+################################################################################
+# Python
+################################################################################
+
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+################################################################################
+# Terraform
+################################################################################
+
+# Local .terraform directories
+**/.terraform/*
+
+# .tfstate files
+*.tfstate
+*.tfstate.*
+
+# Crash log files
+crash.log
+crash.*.log
+
+# Exclude all .tfvars files which might contain sensitive data
+*.tfvars
+*.tfvars.json
+
+# Ignore override files (local changes)
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Include override files that are tracked
+!example_override.tf
+
+# Ignore CLI configuration files
+.terraformrc
+terraform.rc
+
+################################################################################
+# Ansible
+################################################################################
+
+*.retry
+.ansible/inventory.local
+
+################################################################################
+# AWS
+################################################################################
+
+.aws/
+~/.aws/
+*.pem
+
+################################################################################
+# Miscellaneous
+################################################################################
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Linux
+.directory
+.Trash-*
+
+# IDE Session State
+.session/
+session/
+
+# Backup files
+*.bak
+*.backup
+
+# Temporary build artifacts
+.tmp/
+.temp/
+
+# Cache
+.cache/
+.eslintcache
+.stylelintcache
+
+# Distribution / build
+.dist/
+.build/
+
+# Package managers
+vendor/
+composer.lock
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+################################################################################
+# Project Specific
+################################################################################
+
+# Oracle Cloud
+oci_key.pem
+oci_key.pub
+oci_*.pem
+
+# GitHub Actions Runner
+github-runner/
+_diag/
+
+# Rider Specific
+.idea/
+*.sln.iml
+
+# Angular specific
+.angular/cache/
+angular.json.local
+
+# Docker specific
+Dockerfile.local
+docker-compose.override.yml
+
+# Kubernetes specific
+infrastructure/k3s/secrets/
+infrastructure/minikube/secrets/
+infrastructure/argo-cd/secrets/
+
+# Self-hosted runner
+~/github-runner/
+runner/
+
+################################################################################
+# Optional npm cache directory
+################################################################################
+
+.npm
+
+# Optional REPL history
+.node_repl_history
+
+# Output of 'npm pack'
+*.tgz
+
+# Yarn integrity file
+.yarn-integrity
+
+# Optional env files
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+.idea
+.vscode
+
+# Generated
+generated/
+gen/
